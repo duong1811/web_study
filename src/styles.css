@@ -1050,8 +1050,7 @@ main [class*="rounded-"] {
   will-change: transform;
 }
 
-main article:hover,
-main [class*="rounded-"]:hover {
+main article:hover{
   transform: translateY(-4px);
   box-shadow: 0 16px 34px rgb(23 76 59 / 0.08);
 }
@@ -1063,16 +1062,6 @@ main [class*="rounded-"]:hover {
   transition: transform 180ms ease-out, box-shadow 180ms ease-out;
 }
 
-.tilt-3d::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.55), transparent 30%);
-  opacity: 0;
-  transition: opacity 220ms ease;
-}
 
 .tilt-3d:hover::after {
   opacity: 1;

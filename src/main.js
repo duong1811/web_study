@@ -88,27 +88,57 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-const homeDropdowns = document.querySelectorAll(".home-dropdown");
+const homeDropdowns = document.querySelectorAll(".home-dropdown, .group");
 homeDropdowns.forEach((dropdown) => {
-  const button = dropdown.querySelector(".home-dropdown-button");
+  const button = dropdown.querySelector(".home-dropdown-button, .site-header__nav-button");
   if (!button) return;
+
+  const closeDropdown = () => {
+    dropdown.classList.remove("is-open");
+    button.setAttribute("aria-expanded", "false");
+  };
+
+  const openDropdown = () => {
+    dropdown.classList.add("is-open");
+    button.setAttribute("aria-expanded", "true");
+  };
 
   button.addEventListener("click", (event) => {
     event.stopPropagation();
     const isOpen = dropdown.classList.contains("is-open");
-    homeDropdowns.forEach((item) => {
-      item.classList.toggle("is-open", item === dropdown ? !isOpen : false);
-      const btn = item.querySelector(".home-dropdown-button");
-      if (btn) btn.setAttribute("aria-expanded", String(item === dropdown ? !isOpen : false));
-    });
+    if (isOpen) {
+      closeDropdown();
+    } else {
+      homeDropdowns.forEach((item) => {
+        const itemButton = item.querySelector(".home-dropdown-button, .site-header__nav-button");
+        if (item === dropdown) {
+          openDropdown();
+        } else {
+          item.classList.remove("is-open");
+          if (itemButton) itemButton.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+  });
+
+  dropdown.addEventListener("mouseenter", () => {
+    if (window.innerWidth >= 1024) {
+      openDropdown();
+    }
+  });
+
+  dropdown.addEventListener("mouseleave", () => {
+    if (window.innerWidth >= 1024) {
+      closeDropdown();
+    }
   });
 });
 
 document.addEventListener("click", (event) => {
-  if (!event.target.closest(".home-dropdown")) {
+  if (!event.target.closest(".home-dropdown, .group")) {
     homeDropdowns.forEach((dropdown) => {
       dropdown.classList.remove("is-open");
-      const button = dropdown.querySelector(".home-dropdown-button");
+      const button = dropdown.querySelector(".home-dropdown-button, .site-header__nav-button");
       if (button) button.setAttribute("aria-expanded", "false");
     });
   }
